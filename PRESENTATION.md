@@ -18,10 +18,12 @@ with permission errors.
 1. Unzip/copy this folder anywhere. Inside it:
    `cp .env.example .env` (Windows PowerShell: `Copy-Item .env.example .env`)
    (Some file managers hide dotfiles — if you can't see `.env.example`, use its visible twin `env.example` instead; it's the same file.)
-2. Put a real ngrok token in `.env` (`NGROK_AUTHTOKEN`, from dashboard.ngrok.com) —
-   **only needed if the audience joins from their phones**. Local-presenter-only
-   presenting works without it (see “Local-only start” below).
-   Leave `FLASK_SECRET_KEY` as-is or regenerate it; there are no other codes to set.
+2. **Only for the local ngrok-tunnel flow:** put a real ngrok token in `.env`
+   (`NGROK_AUTHTOKEN`, from dashboard.ngrok.com) if the audience joins from
+   their phones. On Render or for local-presenter-only presenting (see below)
+   **no `.env` and no env vars are needed at all** — the app auto-generates a
+   random Flask secret at startup when `FLASK_SECRET_KEY` is unset, and reads
+   no ngrok token itself.
 3. Pre-flight (below), then present.
 
 ## Start
@@ -49,14 +51,14 @@ Best if the presenting laptop is weak (e.g. 4 GB RAM). `render.yaml` is ready:
 2. Render Dashboard → **New → Web Service** (manual setup — no Blueprint/Pro
    needed; `render.yaml` in this repo is only an optional reference):
    connect the repo, Language **Docker**, Dockerfile `./Dockerfile`,
-   plan **Free**, and under Advanced set health check path `/health` and an
-   env var `FLASK_SECRET_KEY` = any long random string
-   (`python3 -c "import secrets; print(secrets.token_urlsafe(48))"`).
+   plan **Free**, and under Advanced set health check path `/health`.
+   **No environment variables to set** — the app auto-generates its Flask
+   secret at startup, and there is no ngrok token involved on Render.
    Click **Deploy** (a few minutes); your public URL is
    `https://<service>.onrender.com` (HTTPS included).
 3. Audience phones join that URL directly — no ngrok, no laptop server needed.
    Camera works (HTTPS). Generate QRs for it with
-   `generate_qr.py --demo https://<service>.onrender.com` (accepted like ngrok URLs).
+   `generate_qr.py --demo https://<service>.onrender.com` (any HTTPS public URL works — no ngrok/Render host check).
 4. **Free-plan caveats:** 512 MB RAM; the service spins down after 15 min idle
    (~1 min to wake) **and spin-down wipes the memory-only captures**. Warm it up
    before the talk and keep `/admin` open during it — its polling requests keep

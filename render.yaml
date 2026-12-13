@@ -1,7 +1,7 @@
 # Render service spec (optional reference) — deploy the lab as one free
 # Docker web service. Dashboard: New > Web Service, Language "Docker",
-# plan free, health check /health, env FLASK_SECRET_KEY (below mirrors it).
-# No Blueprint/Pro plan needed. No database, disk, or ngrok needed:
+# plan free, health check /health. No env vars, database, disk, or ngrok
+# needed (the app auto-generates its Flask secret at startup if unset):
 #   * Render provides the public HTTPS URL (<service>.onrender.com), which
 #     replaces the ngrok tunnel for phones/audience access.
 #   * Demo captures live in container-memory /tmp stores (see README) and
@@ -15,6 +15,3 @@ services:
     runtime: docker
     plan: free
     healthCheckPath: /health
-    envVars:
-      - key: FLASK_SECRET_KEY
-        generateValue: true

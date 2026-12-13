@@ -1,10 +1,16 @@
 import os
+import secrets
+
 from flask import Flask
 
 def create_app():
     app = Flask(__name__)
     app.config.update(
-        SECRET_KEY=os.environ["FLASK_SECRET_KEY"],
+        # No env setup needed: use FLASK_SECRET_KEY if provided, otherwise
+        # generate a fresh random secret at startup (demo mode -- sessions
+        # hold nothing sensitive and restart anyway). Deliberately NOT a
+        # fixed hardcoded string: this repo is public.
+        SECRET_KEY=os.environ.get("FLASK_SECRET_KEY") or secrets.token_urlsafe(48),
         # Demo mode: no access codes required (kept optional for compatibility).
         ACCESS_CODE=os.environ.get("LAB_ACCESS_CODE", ""),
         ADMIN_ACCESS_CODE=os.environ.get("ADMIN_ACCESS_CODE") or os.environ.get("LAB_ACCESS_CODE", ""),

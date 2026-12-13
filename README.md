@@ -8,13 +8,8 @@ A local training portal in frictionless demo mode (no access codes — every pag
 - Windows PowerShell, or Bash on macOS/Linux.
 
 ## One-time setup
-1. Copy `.env.example` to `.env` (or `env.example` if your file manager hides dotfiles — same content).
-2. Set `NGROK_AUTHTOKEN` using the token from your ngrok dashboard.
-3. Replace `FLASK_SECRET_KEY` with a random secret. (Demo mode: there are no lab/admin access codes to set — pages are open to anyone with the URL.)
-
-Generate a secret:
-- macOS/Linux: `python3 -c "import secrets; print(secrets.token_urlsafe(48))"`
-- Windows: `py -c "import secrets; print(secrets.token_urlsafe(48))"`
+1. **Local Docker + ngrok flow only:** copy `.env.example` to `.env` (or `env.example` if your file manager hides dotfiles — same content) and set `NGROK_AUTHTOKEN` from your ngrok dashboard. On Render or localhost-only presenting, **no `.env`/env vars are needed at all**.
+2. No Flask secret to set: the app uses `FLASK_SECRET_KEY` if provided, otherwise auto-generates a random one at startup. (Demo mode: there are no lab/admin access codes either — pages are open to anyone with the URL.)
 
 Do not commit or share `.env`. Do not put the ngrok token in source code, QR codes, or slides.
 
@@ -43,7 +38,7 @@ Stop the tunnel and remove the containers when the session ends. To remove the g
 
 ## Host on Render (free tier)
 
-Deploy manually in the dashboard (**New → Web Service → Language: Docker → plan: free** → health check `/health` → env var `FLASK_SECRET_KEY`); `render.yaml` is an optional reference spec — no Blueprint/Pro plan is needed. The public HTTPS URL replaces ngrok; the app binds `$PORT` with an 8000 fallback for local runs. No database is required: demo captures live in memory-only `/tmp` stores and are wiped on restart/spin-down by design. Render's free Postgres (1 GB) exists but expires 30 days after creation — unnecessary for this demo; compressed photos are served inline as data URLs from the same service, so no separate image hosting is needed. Free web services spin down after 15 minutes idle (~1 min wake, captures lost): warm the service up before presenting and keep `/admin` open during the talk. See `PRESENTATION.md` for the full runbook.
+Deploy manually in the dashboard (**New → Web Service → Language: Docker → plan: free** → health check `/health` → **no env vars to set** — the Flask secret auto-generates at startup and no ngrok token is involved); `render.yaml` is an optional reference spec — no Blueprint/Pro plan is needed. The public HTTPS URL replaces ngrok; the app binds `$PORT` with an 8000 fallback for local runs. No database is required: demo captures live in memory-only `/tmp` stores and are wiped on restart/spin-down by design. Render's free Postgres (1 GB) exists but expires 30 days after creation — unnecessary for this demo; compressed photos are served inline as data URLs from the same service, so no separate image hosting is needed. Free web services spin down after 15 minutes idle (~1 min wake, captures lost): warm the service up before presenting and keep `/admin` open during the talk. See `PRESENTATION.md` for the full runbook.
 
 ## Network and privacy design
 - Flask is not published on a host port; it is reachable by ngrok only over the private Compose network.

@@ -21,9 +21,10 @@ OUTPUT_DIR = Path("/output")
 
 
 def validate_url(url):
-    # Accepted public demo hosts: ngrok tunnels and Render deployments.
-    if not url.startswith("https://") or (".ngrok" not in url and ".onrender.com" not in url):
-        raise SystemExit("Refusing to create a QR code: expected an HTTPS ngrok/Render URL.")
+    # Any HTTPS public URL works (ngrok, Render, custom domain...).
+    # No ngrok/Render host check -- just refuse plain http/localhost QRs.
+    if not url.startswith("https://"):
+        raise SystemExit("Refusing to create a QR code: expected an HTTPS URL.")
 
 
 def make_qr(url, filename):
