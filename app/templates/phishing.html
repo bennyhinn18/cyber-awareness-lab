@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phishing Awareness · CyberAwareness Lab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">C</span> CyberAwareness <span class="muted">/ LAB</span></a>
+    <a class="back-link" href="/">← Dashboard</a>
+  </header>
+  <main class="container page">
+    <p class="eyebrow">MODULE 01 · SOCIAL ENGINEERING</p>
+    <h1 class="page-title">Spot the <span class="gradient">red flags.</span></h1>
+    <p class="hero-copy">This is how it usually starts: an email that <em>looks</em> like it comes from Facebook saying your account will be suspended. Open the <strong>full-screen training mailbox</strong> below, read the message, and click its blue button — it leads to a full-page fake Facebook login, like a real phishing page. Submit a <strong>fake demo email + fake password only</strong> and see your capture land on the <a href="/admin" style="text-decoration:underline">admin dashboard</a>.</p>
+
+    <div class="sim-banner" role="alert">
+      <strong>⚠ TRAINING SIMULATION — THIS IS NOT FACEBOOK.</strong><br>
+      Everything on this page is fictional and built for this lab. The login it links to is a dummy: <strong>enter made-up demo credentials only</strong> (e.g. <code>demo@example.com</code> / <code>hunter2-demo</code>) — never your real password.
+    </div>
+
+    <section class="analysis-panel" style="text-align:center;margin-top:26px">
+      <p class="eyebrow">STEP 1 · THE EMAIL</p>
+      <h2 style="margin-bottom:12px">Open the training mailbox <span class="gradient">(full screen)</span></h2>
+      <p style="color:var(--muted);font-size:14px;line-height:1.7;max-width:600px;margin:0 auto 18px">
+        <strong style="color:var(--text)">From: Facebook Security Team</strong> — “URGENT: Your account will be suspended.”
+        It opens full-screen like real webmail. Read it, spot the lookalike sender address, then click
+        <strong style="color:var(--text)">VERIFY YOUR ACCOUNT NOW</strong> inside the message — that opens the full-page dummy login (step 2).</p>
+      <a class="button primary" href="{{ url_for('main.phishing_mailbox') }}">📬 Open training mailbox — full screen ↗</a>
+      <p style="margin-top:14px"><a class="text-link" href="{{ url_for('main.phishing_login') }}">Skip the inbox — go straight to the fake login ↗</a></p>
+    </section>
+
+    <section class="analysis-panel">
+      <div><p class="eyebrow">YOUR ANALYSIS</p><h2>What should raise suspicion?</h2></div>
+      <div class="clue-grid">
+        <article><span>01</span><div><strong>Artificial urgency</strong><p>“Suspended today unless you act immediately” pressures people into clicking before they think.</p></div></article>
+        <article><span>02</span><div><strong>Generic greeting</strong><p>“Hello user” — a real security notice about <em>your</em> account would normally reference your actual account.</p></div></article>
+        <article><span>03</span><div><strong>Spoofed “Facebook” sender</strong><p>The display name says Facebook, but the real address is <code>facebook-secure-verify.example</code> — a lookalike domain. Display names are trivial to fake; always inspect the full sender address.</p></div></article>
+        <article><span>04</span><div><strong>The full-page fake login</strong><p>Clicking through opens a pixel-perfect Facebook-style login. The <em>page</em> looks right; the <em>address in the browser bar</em> is the tell. Never type a password into a page you reached from an unexpected email.</p></div></article>
+      </div>
+      <div class="takeaway"><strong>Safe response:</strong> Don't click. Open Facebook yourself by typing facebook.com, or use the official app. Report suspicious security emails as phishing. And never reuse passwords across sites — one leak, every account gone.</div>
+    </section>
+    <a class="button secondary" href="/">← Back to dashboard</a>
+  </main>
+  <footer>CYBERAWARENESS LAB <span>·</span> FICTIONAL TRAINING CONTENT · FAKE DEMO CREDENTIALS ONLY</footer>
+</body>
+</html>

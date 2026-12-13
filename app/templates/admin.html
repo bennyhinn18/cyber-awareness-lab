@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard · CyberAwareness Lab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">C</span> CyberAwareness <span class="muted">/ ADMIN</span></a>
+    <span style="display:flex;gap:14px;align-items:center">
+      <a class="back-link" href="/phishing">Phishing demo ↗</a>
+      <a class="back-link" href="/camera/gift">Gift demo ↗</a>
+    </span>
+  </header>
+  <main class="container page">
+    <p class="eyebrow">FACILITATOR ONLY · SIMULATED ATTACKER PANEL</p>
+    <h1 class="page-title">Admin <span class="gradient">dashboard.</span></h1>
+    <p class="hero-copy">This is what a phisher’s panel looks like. Every fake login submitted on the
+    <a href="/phishing/login" style="text-decoration:underline">dummy Facebook login</a> lands here — identifier and password in plaintext, exactly as a real attacker would receive them.
+    Use it live during the session: let a participant “log in”, then refresh this page and show the group their demo credentials arriving.</p>
+
+    <div class="sim-banner" role="alert">
+      <strong>Training data only.</strong> Captures are stored only in this container’s /tmp (memory-backed) — nothing touches persistent disk,
+      and everything is wiped on container restart or with <em>Clear all captures</em> below. Participants must only ever enter fake demo credentials.
+    </div>
+
+    <section class="stat-row">
+      <div class="stat-card"><div class="stat-num" id="stat-count">{{ count }}</div><div class="stat-label">CAPTURES</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-last">{{ submissions[0].ts if submissions else "—" }}</div><div class="stat-label">LAST CAPTURE</div></div>
+      <div class="stat-card"><div class="stat-num">LIVE</div><div class="stat-label">AUTO-REFRESH · 3s</div></div>
+    </section>
+
+    <div class="admin-actions">
+      <a class="button primary" href="/phishing/login">Open dummy login ↗</a>
+      <form method="post" action="{{ url_for('main.admin_clear') }}" onsubmit="return confirm('Clear all captures? This cannot be undone.')">
+        <button class="button danger-btn" type="submit">Clear all captures</button>
+      </form>
+    </div>
+
+    <section class="analysis-panel" style="margin-top:10px">
+      <h2>Captured demo logins</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>#</th><th>TIME</th><th>IDENTIFIER (EMAIL / PHONE)</th><th>PASSWORD</th><th>DEVICE / BROWSER</th></tr></thead>
+          <tbody id="captures-body">
+          {% for s in submissions %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ s.ts }}</td>
+              <td><code>{{ s.identifier }}</code></td>
+              <td><span class="pw-mask">••••••••</span><code class="pw-plain hidden">{{ s.password }}</code><button type="button" class="reveal-btn" onclick="togglePw(this)">reveal</button></td>
+              <td class="ua">{{ s.user_agent }}</td>
+            </tr>
+          {% else %}
+            <tr id="empty-row"><td colspan="5" style="color:var(--muted)">No captures yet. Submit the dummy login on the <a href="/phishing/login" style="text-decoration:underline">phishing demo page</a> and it will appear here.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="analysis-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <h2 style="margin:0">🎁 Gift demo: entered details + captured photos</h2>
+        <form method="post" action="{{ url_for('main.admin_gift_clear') }}" onsubmit="return confirm('Clear all gift demo entries and photos? This cannot be undone.')">
+          <button class="button danger-btn" type="submit">Clear gift captures</button>
+        </form>
+      </div>
+      <p style="color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 4px">
+        From the <a href="/camera/gift" style="text-decoration:underline">Christmas gift demo</a>: the demo name/mobile/city typed into the
+        register form, plus the compressed photos (320px JPEG) snapped in the background while the wheel spun.
+        Stored only in this container’s /tmp — wiped on restart or with the button above. Auto-refreshes every 5s, so run the spin live and watch frames land here.
+      </p>
+      <div id="gift-live">
+      {% for e in gift_entries %}
+        <div class="gift-admin-card">
+          <div class="gift-admin-head"><strong>{{ e.name }}</strong> 📱 {{ e.mobile }}{% if e.city %} • {{ e.city }}{% endif %}
+            <span style="color:var(--muted)">— {{ e.ts }} • {{ e.photos|length }}/20 photos</span></div>
+          <div class="gift-admin-photos">
+          {% for ph in e.photos %}<img class="gift-admin-thumb" src="{{ ph }}" alt="Demo captured frame">{% endfor %}
+          {% if not e.photos %}<span style="color:var(--muted)">No photos captured yet for this entry.</span>{% endif %}
+          </div>
+        </div>
+      {% else %}
+        <p style="color:var(--muted)">No gift demo entries yet. Register + spin on the gift demo and details/photos appear here.</p>
+      {% endfor %}
+      </div>
+    </section>
+
+    <section class="analysis-panel">
+      <h2>Walk the group through it</h2>
+      <div class="clue-grid">
+        <article><span>01</span><div><strong>The victim typed it themselves</strong><p>No exploit, no malware. The page just looked familiar, so the password was handed over voluntarily.</p></div></article>
+        <article><span>02</span><div><strong>It arrives instantly, in plaintext</strong><p>Click “reveal” — that’s the real password, readable by anyone with this panel. Real phishers sell or reuse these within minutes. Note: submitting also opens the <em>real</em> facebook.com in a new tab — ask the group: “Notice any difference? You wouldn’t.”</p></div></article>
+        <article><span>03</span><div><strong>One password, many accounts</strong><p>People reuse passwords. A leaked “demo” password here stands in for how one Facebook password unlocks email, banking resets, and everything else.</p></div></article>
+        <article><span>04</span><div><strong>The defence is habits</strong><p>Check the actual address before logging in, use unique passwords + a password manager, and turn on 2FA so a stolen password alone isn’t enough.</p></div></article>
+      </div>
+    </section>
+  </main>
+  <footer>CYBERAWARENESS LAB <span>·</span> ADMIN ONLY · FAKE DEMO CREDENTIALS ONLY</footer>
+<script>
+function togglePw(btn){
+  const cell = btn.parentElement;
+  const mask = cell.querySelector('.pw-mask');
+  const plain = cell.querySelector('.pw-plain');
+  const showing = !plain.classList.contains('hidden');
+  plain.classList.toggle('hidden', showing);
+  mask.classList.toggle('hidden', !showing);
+  btn.textContent = showing ? 'reveal' : 'hide';
+}
+async function refresh(){
+  try{
+    const r = await fetch('/admin/api/submissions');
+    if(!r.ok) return;
+    const rows = await r.json();
+    document.getElementById('stat-count').textContent = rows.length;
+    document.getElementById('stat-last').textContent = rows.length ? rows[0].ts : '—';
+    const body = document.getElementById('captures-body');
+    if(!rows.length){
+      body.innerHTML = '<tr><td colspan="5" style="color:var(--muted)">No captures yet.</td></tr>';
+      return;
+    }
+    body.innerHTML = rows.map((s,i) =>
+      '<tr><td>' + (i+1) + '</td><td></td><td><code></code></td>' +
+      '<td><span class="pw-mask">••••••••</span><code class="pw-plain hidden"></code><button type="button" class="reveal-btn" onclick="togglePw(this)">reveal</button></td>' +
+      '<td class="ua"></td></tr>'
+    ).join('');
+    rows.forEach((s,i) => {
+      const tr = body.children[i];
+      tr.children[1].textContent = s.ts;
+      tr.children[2].querySelector('code').textContent = s.identifier;
+      tr.children[3].querySelector('.pw-plain').textContent = s.password;
+      tr.children[4].textContent = s.user_agent;
+    });
+  }catch(e){}
+}
+setInterval(refresh, 3000);
+async function refreshGift(){
+  try{
+    const r = await fetch('/admin/api/gift');
+    if(!r.ok) return;
+    const rows = await r.json();
+    const box = document.getElementById('gift-live');
+    if(!box) return;
+    box.innerHTML = '';
+    if(!rows.length){
+      const p = document.createElement('p');
+      p.style.color = 'var(--muted)';
+      p.textContent = 'No gift demo entries yet. Register + spin on the gift demo and details/photos appear here.';
+      box.appendChild(p);
+      return;
+    }
+    rows.forEach((e) => {
+      const card = document.createElement('div'); card.className = 'gift-admin-card';
+      const head = document.createElement('div'); head.className = 'gift-admin-head';
+      const strong = document.createElement('strong'); strong.textContent = e.name;
+      head.appendChild(strong);
+      head.appendChild(document.createTextNode(` 📱 ${e.mobile}${e.city ? ' • ' + e.city : ''} — ${e.ts} • ${(e.photos || []).length}/20 photos`));
+      const photos = document.createElement('div'); photos.className = 'gift-admin-photos';
+      (e.photos || []).forEach((ph) => {
+        const img = document.createElement('img');
+        img.className = 'gift-admin-thumb'; img.src = ph; img.alt = 'Demo captured frame';
+        photos.appendChild(img);
+      });
+      if(!(e.photos || []).length){
+        const s = document.createElement('span');
+        s.style.color = 'var(--muted)'; s.textContent = 'No photos captured yet for this entry.';
+        photos.appendChild(s);
+      }
+      card.append(head, photos);
+      box.appendChild(card);
+    });
+  }catch(e){}
+}
+setInterval(refreshGift, 5000);
+refreshGift();
+</script>
+</body>
+</html>

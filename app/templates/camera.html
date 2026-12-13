@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camera Permissions · CyberAwareness Lab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/camera.js') }}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">C</span> CyberAwareness <span class="muted">/ LAB</span></a>
+    <a class="back-link" href="/">← Dashboard</a>
+  </header>
+  <main class="container page">
+    <p class="eyebrow">MODULE 02 · BROWSER PRIVACY</p>
+    <h1 class="page-title">Your camera. <span class="gradient">Your permission.</span></h1>
+    <p class="hero-copy">See how browser camera permissions work. Nothing happens until you choose the button below. This demonstration does not display, capture, record, or transmit camera video.</p>
+
+    <section class="permission-card">
+      <div class="camera-symbol">◉</div>
+      <p class="card-kicker">LOCAL PERMISSION TEST</p>
+      <h2>Request camera permission</h2>
+      <p>Your browser may show its native permission prompt. Choose Allow or Block to see the explanation.</p>
+      <button id="request-camera" class="button primary" type="button">Request camera permission <span>→</span></button>
+      <button id="reset-camera" class="button text-button" type="button">Reset message</button>
+      <p style="margin-top:16px">Want the scam-page version? Try the <a class="text-link" href="/camera/gift">Christmas gift wheel demo 🎁</a> — same permission prompt, but this time watch what a lure page can do after you Allow.</p>
+      <div id="permission-status" class="status-box" role="status" aria-live="polite">Waiting for your action. No camera request has been made.</div>
+    </section>
+
+    <section class="analysis-panel">
+      <p class="eyebrow">WHAT TO TEACH</p>
+      <h2>Permission is a security decision</h2>
+      <div class="clue-grid">
+        <article><span>01</span><div><strong>Check the context</strong><p>Does this website genuinely need camera access for the feature you are using?</p></div></article>
+        <article><span>02</span><div><strong>Check the origin</strong><p>Verify the website address. A familiar logo does not prove a site is legitimate.</p></div></article>
+        <article><span>03</span><div><strong>Review browser controls</strong><p>You can review and revoke camera permissions in your browser's site settings.</p></div></article>
+        <article><span>04</span><div><strong>Look for indicators</strong><p>Operating systems and browsers may show an indicator when a camera is in use.</p></div></article>
+      </div>
+      <div class="takeaway"><strong>Demonstration safety:</strong> When permission is granted, this page immediately stops the camera tracks. No preview, photograph, recording, or upload is created.</div>
+    </section>
+    <a class="button secondary" href="/">← Back to dashboard</a>
+  </main>
+  <footer>CYBERAWARENESS LAB <span>·</span> CAMERA IS NEVER RECORDED</footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+services:
+  app:
+    build: .
+    container_name: cyber-awareness-app
+    env_file:
+      - .env
+    expose:
+      - "8000"
+    # Localhost-only publish so the presenter can open the lab directly on
+    # their own laptop without ngrok (http://127.0.0.1:8000). Not LAN-bound.
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./output:/output
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    networks:
+      - labnet
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: cyber-awareness-ngrok
+    command: ["http", "app:8000", "--log", "stdout", "--config", "/etc/ngrok.yml"]
+    volumes:
+      - ./ngrok.yml:/etc/ngrok.yml:ro
+    env_file:
+      - .env
+    depends_on:
+      - app
+    ports:
+      - "127.0.0.1:4040:4040"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - labnet
+
+networks:
+  labnet:
+    driver: bridge

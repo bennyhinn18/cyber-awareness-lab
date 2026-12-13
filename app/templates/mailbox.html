@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inbox · Training Mailbox · CyberAwareness Lab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="mail-shell">
+  <div class="sim-ribbon">⚠ TRAINING MAILBOX — SIMULATED INBOX, NOT REAL EMAIL · <a href="{{ url_for('main.phishing') }}">back to lesson</a></div>
+  <div class="mail-app">
+    <aside class="mail-side">
+      <div class="mail-side-title">TRAINING MAILBOX</div>
+      <div class="mail-folder active"><span>Inbox</span><span class="count">1</span></div>
+      <div class="mail-folder"><span>Starred</span></div>
+      <div class="mail-folder"><span>Snoozed</span></div>
+      <div class="mail-folder"><span>Sent</span></div>
+      <div class="mail-folder"><span>Drafts</span></div>
+      <div class="mail-folder"><span>Spam</span></div>
+      <div class="mail-folder"><span>Trash</span></div>
+    </aside>
+
+    <section class="mail-list">
+      <div class="mail-search"><input type="text" placeholder="Search mail — disabled in this simulation" disabled aria-label="Search mail (disabled)"></div>
+      <div class="mail-list-head">PRIMARY · INBOX</div>
+      <a class="mail-row active" href="{{ url_for('main.phishing_mailbox') }}">
+        <div class="fb-avatar">f</div>
+        <div style="min-width:0">
+          <div class="row-subject">Facebook Security Team</div>
+          <div class="row-preview"><strong>URGENT: Your account will be suspended</strong> — Hello user, we detected unusual activity…</div>
+        </div>
+        <span class="row-date">Today</span>
+      </a>
+      <div class="mail-row" style="opacity:.55">
+        <div class="fb-avatar" style="background:#9aa0a6">IT</div>
+        <div style="min-width:0">
+          <div class="row-subject">IT Support Team</div>
+          <div class="row-preview">Reminder: training session today at 3 PM in room 204…</div>
+        </div>
+        <span class="row-date">Mon</span>
+      </div>
+    </section>
+
+    <section class="mail-msg">
+      <div class="mail-msg-toolbar">
+        <a href="{{ url_for('main.phishing') }}">← Inbox / lesson</a><span>🗑</span><span>⚑</span><span>⋮</span>
+        <span style="margin-left:auto">Simulation — nothing here is real email</span>
+      </div>
+      <h1>URGENT: Your account will be suspended</h1>
+      <div class="mail-sender">
+        <div class="fb-avatar">f</div>
+        <div class="who"><strong>Facebook Security Team</strong>
+          <small>no-reply@facebook-secure-verify.example · to me</small></div>
+        <span class="tag danger-tag">UNVERIFIED SENDER</span>
+        <div class="when">Today<br>09:41</div>
+      </div>
+      <div class="mail-body">
+        <p>Hello user,</p>
+        <p>We detected unusual activity on your account. Your account will be disabled today unless you verify your identity immediately:</p>
+        <p><a class="fake-cta" href="{{ url_for('main.phishing_login') }}">VERIFY YOUR ACCOUNT NOW</a></p>
+        <p>Failure to act immediately may result in permanent account suspension. Do not share this notice with anyone.</p>
+        <p>Regards,<br>The Facebook Security Team</p>
+      </div>
+      <div class="notice mail-notice">TRAINING EXAMPLE — the sender is <strong>spoofed</strong> (display name “Facebook”, lookalike address <code>facebook-secure-verify.example</code>). The button opens this lab’s full-page dummy login, exactly the next step of a real phish. Use fake demo credentials only.</div>
+      <div class="mail-actions"><span>↩ Reply (disabled)</span><span>↪ Forward (disabled)</span></div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

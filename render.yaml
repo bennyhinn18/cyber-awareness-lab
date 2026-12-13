@@ -1,0 +1,20 @@
+# Render service spec (optional reference) — deploy the lab as one free
+# Docker web service. Dashboard: New > Web Service, Language "Docker",
+# plan free, health check /health, env FLASK_SECRET_KEY (below mirrors it).
+# No Blueprint/Pro plan needed. No database, disk, or ngrok needed:
+#   * Render provides the public HTTPS URL (<service>.onrender.com), which
+#     replaces the ngrok tunnel for phones/audience access.
+#   * Demo captures live in container-memory /tmp stores (see README) and
+#     are wiped on restart/spin-down -- by design for this one-day demo.
+# Free-plan reality check: 512 MB RAM, spins down after 15 min idle
+# (~1 min to wake, captures wiped). Keep /admin open during the talk --
+# its polling keeps the instance awake -- and warm it up before starting.
+services:
+  - type: web
+    name: cyber-awareness-lab
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: FLASK_SECRET_KEY
+        generateValue: true

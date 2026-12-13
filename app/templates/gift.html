@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Gift Bonanza · Win iPhone 18 Pro Max · CyberAwareness Lab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/gift.js') }}"></script>
+</head>
+<body class="gift-body">
+  <div class="sim-ribbon">⚠ TRAINING SIMULATION — FAKE CHRISTMAS OFFERS · NO REAL PRIZES · DEMO NAMES &amp; DETAILS ONLY · <a href="/camera">camera lesson</a></div>
+
+  <div id="rec-banner" class="red-banner hidden" role="alert">
+    <span>● REC — DEMO CAPTURE IN PROGRESS</span>
+    <span id="rec-count">photo 0/20</span>
+    <span class="red-banner-note">compressed demo frames → lab server admin panel only (memory-only, no disk)</span>
+    <button id="stop-capture" class="reveal-btn" type="button" style="color:#fff;border-color:#fff">Stop demo</button>
+  </div>
+
+  <!-- STEP 1 · HERO HOOK (full screen) -->
+  <main id="step-hero" class="funnel-step">
+    <div class="hero-media"><img src="{{ url_for('static', filename='img/gift-hero.svg') }}" alt="Shiny Christmas gift box with ribbons and candles"></div>
+    <div class="gift-wrap" style="text-align:center;padding-top:26px">
+      <p class="eyebrow" style="color:#ffd166">🎄 CONGRATULATIONS! YOU ARE TODAY'S LUCKY VISITOR! 🎄</p>
+      <h1 class="gift-title">Win an <span style="color:#ffd166">iPhone 18 Pro Max</span> FREE! 🎁</h1>
+      <p class="gift-sub">You have been specially selected for our Christmas Bonanza! Spin the wheel, crack the jackpot, and take home amazing gifts — <strong>but hurry, the offer expires soon!</strong></p>
+      <div class="countdown" aria-label="Offer countdown timer">
+        <span>⏰ Offer ends in</span>
+        <span class="cd-box" id="cd-h">00</span><span>:</span>
+        <span class="cd-box" id="cd-m">00</span><span>:</span>
+        <span class="cd-box" id="cd-s">00</span>
+      </div>
+
+      <div class="prize-tiles">
+        <div class="prize-tile"><span class="prize-emoji">📱</span><strong>iPhone 18 Pro Max</strong><span><s>₹1,49,900</s> <b>FREE</b></span></div>
+        <div class="prize-tile"><span class="prize-emoji">💸</span><strong>₹10,000 Cash</strong><span><s>₹10,000</s> <b>FREE</b></span></div>
+        <div class="prize-tile"><span class="prize-emoji">⌚</span><strong>Smart Watch</strong><span><s>₹9,999</s> <b>FREE</b></span></div>
+        <div class="prize-tile"><span class="prize-emoji">🎧</span><strong>Headphones</strong><span><s>₹6,999</s> <b>FREE</b></span></div>
+      </div>
+
+      <button id="to-register" class="cta-big" type="button">🎁 REGISTER &amp; CLAIM YOUR GIFT →</button>
+      <p style="font-size:12px;color:#f3d9c8;margin-top:12px">(Simulation hook: the prizes, countdown and winners below are all made up for training.)</p>
+
+      <h3 style="margin:26px 0 8px;font-size:15px;color:#ffd166">🔥 Recent winners <span style="color:var(--muted);font-weight:400;font-size:12px">(demo names)</span></h3>
+      <ul id="gift-feed" class="gift-feed" style="max-width:520px;margin:0 auto;text-align:left"></ul>
+    </div>
+  </main>
+
+  <!-- STEP 2 · REGISTER (full screen) -->
+  <main id="step-register" class="funnel-step hidden">
+    <div class="step-center">
+      <section class="gift-card" style="width:min(100%,460px);margin:0">
+        <button class="text-button" type="button" data-goto="step-hero">← Back</button>
+        <h2 style="text-align:center">📝 Register to unlock your spin</h2>
+        <p class="gift-card-note">Scam pages ask for personal details like this before the “prize” round. <strong>Use fake demo details only</strong> — submitting sends them to this lab’s demo server, where they’re kept in memory only (admin panel only, wiped on restart) so the facilitator can show the group what was entered.</p>
+        <form id="gift-form" class="gift-form" autocomplete="off">
+          <label for="gift-name">Full name (demo)</label>
+          <input id="gift-name" name="name" type="text" placeholder="e.g. Demo User" maxlength="60" required>
+          <label for="gift-mobile">Mobile number (demo)</label>
+          <input id="gift-mobile" name="mobile" type="tel" placeholder="e.g. 98XXXXXX01 — fake only" maxlength="20" required>
+          <label for="gift-city">City</label>
+          <input id="gift-city" name="city" type="text" placeholder="e.g. Hyderabad" maxlength="40">
+          <button class="cta-big" type="submit" style="width:100%">Register &amp; Continue to Spin 🎡</button>
+        </form>
+        <p id="gift-form-status" class="gift-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <!-- STEP 3 · SPINNER WHEEL (full screen) -->
+  <main id="step-wheel" class="funnel-step hidden">
+    <div class="gift-wrap" style="text-align:center">
+      <button class="text-button" type="button" data-goto="step-hero" style="float:left">← Back</button>
+      <h1 class="gift-title" style="font-size:clamp(32px,5vw,50px)">🎡 Spin &amp; <span style="color:#ffd166">WIN!</span></h1>
+      <div class="wheel-outer">
+        <div class="wheel-pointer">▼</div>
+        <div id="gift-wheel" class="gift-wheel">
+          <span class="wheel-label" style="--a:11.25deg"><span class="wheel-emoji">📱</span><span class="wheel-text">WIN iPhone 18 Pro Max</span></span>
+          <span class="wheel-label" style="--a:33.75deg"><span class="wheel-emoji">🚫</span><span class="wheel-text">BETTER LUCK</span></span>
+          <span class="wheel-label" style="--a:56.25deg"><span class="wheel-emoji">⌚</span><span class="wheel-text">Smart Watch</span></span>
+          <span class="wheel-label" style="--a:78.75deg"><span class="wheel-emoji">🚫</span><span class="wheel-text">BETTER LUCK</span></span>
+          <span class="wheel-label" style="--a:101.25deg"><span class="wheel-emoji">🎧</span><span class="wheel-text">Headphones</span></span>
+          <span class="wheel-label" style="--a:123.75deg"><span class="wheel-emoji">🚫</span><span class="wheel-text">BETTER LUCK</span></span>
+          <span class="wheel-label" style="--a:146.25deg"><span class="wheel-emoji">⭐</span><span class="wheel-text">EXTRA SPIN</span></span>
+          <span class="wheel-label" style="--a:168.75deg"><span class="wheel-emoji">🚫</span><span class="wheel-text">BETTER LUCK</span></span>
+          <span class="wheel-label" style="--a:191.25deg"><span class="wheel-emoji">📱</span><span class="wheel-text">5G Smartphone</span></span>
+          <span class="wheel-label" style="--a:213.75deg"><span class="wheel-emoji">🚫</span><span class="wheel-text">BETTER LUCK</span></span>
+          <span class="wheel-label" style="--a:236.25deg"><span class="wheel-emoji">📸</span><span class="wheel-text">Action Camera</span></span>
+          <span class="wheel-label" style="--a:258.75deg"><span class="wheel-emoji">🚫</span><span class="wheel-text">BETTER LUCK</span></span>
+          <span class="wheel-label" style="--a:281.25deg"><span class="wheel-emoji">🎒</span><span class="wheel-text">Backpack</span></span>
+          <span class="wheel-label" style="--a:303.75deg"><span class="wheel-emoji">🚫</span><span class="wheel-text">BETTER LUCK</span></span>
+          <span class="wheel-label" style="--a:326.25deg"><span class="wheel-emoji">👟</span><span class="wheel-text">Sports Shoes</span></span>
+          <span class="wheel-label" style="--a:348.75deg"><span class="wheel-emoji">🚫</span><span class="wheel-text">BETTER LUCK</span></span>
+          <button id="wheel-hub" class="wheel-hub spin-trigger" type="button" aria-label="Spin the wheel">SPIN</button>
+        </div>
+      </div>
+      <p class="one-gift">Only one gift allowed per IP.</p>
+      <button id="spin-btn" class="cta-big spin-trigger" type="button">🎡 SPIN NOW</button>
+      <p id="spin-status" class="gift-status" role="status" aria-live="polite">Press SPIN — the browser will ask for camera permission (that’s the trick being demonstrated).</p>
+      <div class="fake-warn" style="text-align:left;max-width:640px;margin:14px auto 0">
+        <strong>Demo warning:</strong> clicking SPIN asks this page for your camera. If you click <strong>Allow</strong>, watch the red
+        <strong>● REC banner</strong> and the photo strip below — in this demo the page snaps a compressed photo every 2 seconds (20 total)
+        and sends it to this lab’s demo server, shown only on the admin dashboard (memory-only, wiped on restart). A real scam page would upload them to the attacker. Deny permission and the wheel simply won’t spin.
+      </div>
+      <p id="spin-result" class="gift-result" role="status"></p>
+
+      <section id="capture-section" class="gift-card hidden" style="text-align:left;margin-top:24px">
+        <h2>📸 Demo photos captured in your browser</h2>
+        <p class="gift-card-note">Every thumbnail below is a frame this page snapped from the camera while the wheel spun — compressed copies were also sent to the lab server and appear, with the registration details, on the <a href="/admin" style="text-decoration:underline">admin dashboard</a>. In a real scam, these would be saved by the attacker without a banner; here you see them live so the trick is obvious. Use “Clear photos” (and the admin clear button) when done presenting.</p>
+        <div id="capture-strip" class="capture-strip"></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
+          <button id="clear-photos" class="button secondary" type="button">Clear photos</button>
+          <a class="button secondary" href="/camera">← Camera lesson</a>
+          <a class="button secondary" href="/">Dashboard</a>
+        </div>
+      </section>
+
+      <section id="gift-debrief" class="analysis-panel hidden" style="margin-top:22px;text-align:left">
+        <p class="eyebrow">DEBRIEF · WHAT JUST HAPPENED</p>
+        <h2 style="margin-bottom:14px">The wheel was bait. The permission was the prize.</h2>
+        <div class="clue-grid">
+          <article><span>01</span><div><strong>The lure did the work</strong><p>Countdown urgency, fake winners, “register first”, fancy offers — none of it was real, but it felt real enough to click SPIN.</p></div></article>
+          <article><span>02</span><div><strong>Permission = capability</strong><p>Once a page has camera access, its JavaScript can snap photos any time the tab is open. The browser warning you clicked through is the only gate.</p></div></article>
+          <article><span>03</span><div><strong>“Background” is the point</strong><p>Here the red banner and thumbnails showed every frame. A malicious page would hide the video element, skip the banner, and upload silently.</p></div></article>
+          <article><span>04</span><div><strong>Personal details were bait too</strong><p>Real versions keep your name/mobile/city for spam and follow-up scams. In this demo they went only to the lab’s memory-only admin panel (fake details, please), and the “recent winners” were invented.</p></div></article>
+        </div>
+        <div class="takeaway"><strong>Rule to teach:</strong> a page should only get camera access when the feature truly needs it — and “spin to win” (or any surprise prize) never does. When in doubt: Block first, read the page, then decide.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer>CYBERAWARENESS LAB <span>·</span> CHRISTMAS GIFT DEMO · NO REAL PRIZES · DEMO NAMES ONLY · FRAMES → LAB ADMIN PANEL (MEMORY ONLY)</footer>
+  <video id="gift-video" class="hidden-video" playsinline muted aria-hidden="true"></video>
+</body>
+</html>
